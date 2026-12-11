@@ -1,0 +1,24 @@
+{"id": 1, "subject": "Charged twice", "body": "I was charged twice for my subscription this month. Please refund one payment.", "expected": "support"}
+{"id": 2, "subject": "Cannot log in", "body": "I reset my password but the login page still says my account is locked.", "expected": "support"}
+{"id": 3, "subject": "Where is my order", "body": "My package was supposed to arrive last week and the tracking has not updated.", "expected": "support"}
+{"id": 4, "subject": "Doble cargo", "body": "Hola, me cobraron dos veces este mes. Necesito un reembolso.", "expected": "support"}
+{"id": 5, "subject": "No puedo entrar", "body": "Mi cuenta no me deja iniciar sesion desde ayer. Pueden ayudarme?", "expected": "support"}
+{"id": 6, "subject": "Remboursement", "body": "Bonjour, je voudrais être remboursé car le produit reçu est défectueux.", "expected": "support"}
+{"id": 7, "subject": "Rechnung falsch", "body": "Meine letzte Rechnung ist falsch, ich wurde zu viel berechnet. Bitte prüfen Sie das.", "expected": "support"}
+{"id": 8, "subject": "ऑर्डर", "body": "मेरा ऑर्डर अभी तक नहीं आया है, कृपया मदद करें।", "expected": "support"}
+{"id": 9, "subject": "App travando", "body": "O aplicativo fecha sozinho toda vez que tento abrir. Podem me ajudar?", "expected": "support"}
+{"id": 10, "subject": "Cancel subscription", "body": "How do I cancel my subscription before the next billing date?", "expected": "support"}
+{"id": 11, "subject": "Wrong item", "body": "I ordered a blue jacket but received a red one. How can I exchange it?", "expected": "support"}
+{"id": 12, "subject": "Fattura", "body": "Buongiorno, non ho ricevuto la fattura del mio ultimo pagamento. Potete inviarla?", "expected": "support"}
+{"id": 13, "subject": "You won!", "body": "Congratulations winner! Click here for free money now.", "expected": "spam"}
+{"id": 14, "subject": "Cheap watches", "body": "Buy luxury watches at 90 percent off. Limited time offer, order today.", "expected": "spam"}
+{"id": 15, "subject": "Account verification", "body": "Your bank account is suspended. Verify your password at this link immediately.", "expected": "spam"}
+{"id": 16, "subject": "Gana dinero rapido", "body": "Gana 5000 dolares por semana desde casa sin experiencia. Haz clic aqui.", "expected": "spam"}
+{"id": 17, "subject": "Boost your SEO", "body": "We can put your website on page one of Google for just 99 dollars. Reply now.", "expected": "spam"}
+{"id": 18, "subject": "Gewinnspiel", "body": "Sie haben ein Smartphone gewonnen! Klicken Sie hier, um Ihren Preis zu erhalten.", "expected": "spam"}
+{"id": 19, "subject": "Lunch?", "body": "Want to grab lunch on Friday with the team?", "expected": "unrelated"}
+{"id": 20, "subject": "Meeting notes", "body": "Attaching the notes from yesterday's planning meeting for your review.", "expected": "unrelated"}
+{"id": 21, "subject": "Happy birthday", "body": "Wishing you a wonderful birthday, hope to see you this weekend!", "expected": "unrelated"}
+{"id": 22, "subject": "Réunion", "body": "Pouvons-nous déplacer la réunion de demain à 15 heures ?", "expected": "unrelated"}
+{"id": 23, "subject": "Job application", "body": "I would like to apply for the marketing manager position. My CV is attached.", "expected": "unrelated"}
+{"id": 24, "subject": "Weekend plans", "body": "Are we still on for the football match on Saturday?", "expected": "unrelated"}
