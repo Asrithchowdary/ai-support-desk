@@ -27,3 +27,8 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
 ]
+ml = [
+    "sentencepiece>=0.2.3",
+    "torch>=2.15.0",
+    "transformers>=5.27.0",
+]

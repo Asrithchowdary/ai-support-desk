@@ -1,0 +1,28 @@
+import pytest
+
+from ai_support_desk import nlp
+
+
+def test_english_skips_translation(monkeypatch):
+    def boom():
+        raise AssertionError("translator should not load for English")
+
+    monkeypatch.setattr(nlp, "_translator", boom)
+    assert nlp.translate_to_english("hello", "en") == "hello"
+
+
+def test_unsupported_language_raises():
+    with pytest.raises(ValueError):
+        nlp.translate_to_english("xyz", "xx")
+
+
+def test_spam_is_not_kept(monkeypatch):
+    monkeypatch.setattr(nlp, "detect_language", lambda text: ("en", 0.99))
+    monkeypatch.setattr(nlp, "classify_relevance", lambda text: ("spam or advertising", 0.9))
+    assert nlp.preprocess_email("You won", "click here").keep is False
+
+
+def test_support_request_is_kept(monkeypatch):
+    monkeypatch.setattr(nlp, "detect_language", lambda text: ("en", 0.99))
+    monkeypatch.setattr(nlp, "classify_relevance", lambda text: (nlp.SUPPORT_LABEL, 0.8))
+    assert nlp.preprocess_email("Help", "cannot log in").keep is True

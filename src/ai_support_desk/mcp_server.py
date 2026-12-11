@@ -4,10 +4,15 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver import Message, UserMessage
 from pydantic import BaseModel
 
+#Logging defaults to stderr, which is safe.
+#sdio rule: stdout is the protocol channel. Never print()
+
 logging.basicConfig(level=logging.INFO)
 
 mcp = MCPServer("ai-support-desk")
 
+
+#Mock data for now. A real database comes in a later phase.
 TICKETS = {
     "T-1001": {"customer": "alice@example.com", "subject": "Charged twice", "status": "open"},
     "T-1002": {"customer": "bob@example.com", "subject": "Cannot login", "status": "closed"},
