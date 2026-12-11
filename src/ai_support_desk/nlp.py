@@ -89,3 +89,10 @@ def preprocess_email(subject: str, body: str) -> ProcessedEmail:
     english = translate_to_english(text, lang)
     label, score = classify_relevance(english)
     return ProcessedEmail(lang, lang_score, english, label, score, keep=(label == SUPPORT_LABEL))
+
+def zero_shot_top(text: str, labels: list[str], template: str | None = None) -> tuple[str, float]:
+    kwargs ={"candidate_labels":labels}
+    if template:
+        kwargs["hypothesis_template"] = template
+    out = _zeroshot()(text[:1500], **kwargs)
+    return out["labels"][0],float(out["scores"][0])
