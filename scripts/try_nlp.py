@@ -1,4 +1,5 @@
 import sys
+
 from ai_support_desk.nlp import preprocess_email
 
 sys.stdout.reconfigure(encoding="utf-8")  # Windows console fix, see snags

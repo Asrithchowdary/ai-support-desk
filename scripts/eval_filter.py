@@ -1,6 +1,7 @@
 import json
 import sys
 from pathlib import Path
+
 from ai_support_desk.nlp import detect_language, translate_to_english, zero_shot_top
 
 sys.stdout.reconfigure(encoding="utf-8")

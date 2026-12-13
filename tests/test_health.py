@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from ai_support_desk.api import app
 
 client = TestClient(app)

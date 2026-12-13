@@ -2,6 +2,7 @@ import pytest
 
 from ai_support_desk import nlp
 
+
 def test_english_skips_translation(monkeypatch):
     def boom():
         raise AssertionError("translator should not load for English")
