@@ -1,5 +1,6 @@
 import json
 import logging
+
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Message, UserMessage
 from pydantic import BaseModel
@@ -19,7 +20,7 @@ TICKETS = {
 }
 
 HISTORY = {
-    "alice@example.com": ["2026-11-02: refund issued for order 8841," "2026-12-01: asked about invoice"],
+        "alice@example.com": ["2026-11-02: refund issued for order 8841", "2026-12-01: asked about invoice"],
 }
 
 class Classification(BaseModel):

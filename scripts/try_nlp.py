@@ -1,9 +1,8 @@
 import sys
 
-sys.stdout.reconfigure(encoding="utf-8")  # Windows console fix, see snags
-
 from ai_support_desk.nlp import preprocess_email
 
+sys.stdout.reconfigure(encoding="utf-8")  # Windows console fix, see snags
 SAMPLES = [
     ("Doble cargo", "Hola, me cobraron dos veces este mes. Necesito un reembolso."),
     ("ऑर्डर", "मेरा ऑर्डर अभी तक नहीं आया है, कृपया मदद करें।"),
