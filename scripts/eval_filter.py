@@ -1,10 +1,9 @@
 import json
 import sys
 from pathlib import Path
+from ai_support_desk.nlp import detect_language, translate_to_english, zero_shot_top
 
 sys.stdout.reconfigure(encoding="utf-8")
-
-from ai_support_desk.nlp import detect_language, translate_to_english, zero_shot_top
 
 GOLDEN = Path(__file__).resolve().parent.parent / "data" / "golden_set.jsonl"
 

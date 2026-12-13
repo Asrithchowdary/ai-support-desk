@@ -22,3 +22,4 @@
 {"id": 22, "subject": "Réunion", "body": "Pouvons-nous déplacer la réunion de demain à 15 heures ?", "expected": "unrelated"}
 {"id": 23, "subject": "Job application", "body": "I would like to apply for the marketing manager position. My CV is attached.", "expected": "unrelated"}
 {"id": 24, "subject": "Weekend plans", "body": "Are we still on for the football match on Saturday?", "expected": "unrelated"}
+{"id": 25, "subject": "ఆర్డర్", "body": "నా ఆర్డర్ ఇంకా రాలేదు, దయచేసి సహాయం చేయండి.", "expected": "support"}
