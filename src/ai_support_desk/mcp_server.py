@@ -20,7 +20,7 @@ TICKETS = {
 }
 
 HISTORY = {
-    "alice@example.com": ["2026-11-02: refund issued for order 8841," "2026-12-01: asked about invoice"],
+        "alice@example.com": ["2026-11-02: refund issued for order 8841", "2026-12-01: asked about invoice"],
 }
 
 class Classification(BaseModel):
