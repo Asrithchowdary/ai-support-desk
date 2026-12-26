@@ -24,7 +24,7 @@ def test_spam_is_not_kept(monkeypatch):
 
 def test_support_request_is_kept(monkeypatch):
     monkeypatch.setattr(nlp, "detect_language", lambda text: ("en", 0.99))
-    monkeypatch.setattr(nlp, "classify_relevance", lambda text: (nlp.SUPPORT_LABEL, 0.8))
+    monkeypatch.setattr(nlp, "classify_relevance", lambda text: (nlp.SUPPORT_LABELS[0], 0.8))
     assert nlp.preprocess_email("Help", "cannot log in").keep is True
 
 def test_detects_telugu():

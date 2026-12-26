@@ -23,8 +23,8 @@ NLLB_CODES = {
     "zh-cn": "zho_Hans", "zh-tw": "zho_Hant",
 }
 
-SUPPORT_LABEL = "customer support request"
-LABELS = [SUPPORT_LABEL, "spam or advertising", "unrelated to customer support"]
+SUPPORT_LABELS = ("billing or refund request", "login or technical problem", "order or delivery problem")
+LABELS = [*SUPPORT_LABELS, "spam or scam", "personal or unrelated message"]
 
 
 # Lazy loaders: models download and load on first use, not at import time.
@@ -104,4 +104,4 @@ def preprocess_email(subject: str, body: str) -> ProcessedEmail:
     except ValueError:  # unreadable language: never drop it, a human should look
         return ProcessedEmail(lang, lang_score, text, "needs human review", 0.0, keep=True)
     label, score = classify_relevance(english)
-    return ProcessedEmail(lang, lang_score, english, label, score, keep=(label == SUPPORT_LABEL))
+    return ProcessedEmail(lang, lang_score, english, label, score, keep=(label in SUPPORT_LABELS))
