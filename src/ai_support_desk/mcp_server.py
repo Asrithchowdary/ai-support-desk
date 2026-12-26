@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Message, UserMessage
@@ -63,3 +64,6 @@ def draft_reply(customer_name: str, category: str, email_body: str) -> list[Mess
             f"The email was classified as '{category}'.\n\nEmail:\n{email_body}"
         )
     ]
+
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http",host=os.getenv("MCP_HOST","127.0.0.1"))
