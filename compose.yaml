@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    image: ai-support-desk:dev
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  mcp:
+    build: .
+    image: ai-support-desk:dev
+    command: [ "python", "-m", "ai_support_desk.mcp_server" ]
+    environment:
+      MCP_HOST: "0.0.0.0"
+    ports:
+      - "127.0.0.1:8001:8000"
+
+  ui:
+    build: .
+    image: ai-support-desk:dev
+    command:
+      - streamlit
+      - run
+      - src/ai_support_desk/ui.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+    environment:
+      API_URL: "http://api:8000"
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      - api
