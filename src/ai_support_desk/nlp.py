@@ -1,10 +1,10 @@
+import re
 from dataclasses import dataclass
 from functools import lru_cache
 
 from langdetect import DetectorFactory, LangDetectException, detect_langs
 
-DetectorFactory.seed = 0  
-# langdetect is random by default; this makes it repeatable
+DetectorFactory.seed = 0  # langdetect is random by default; this makes it repeatable
 
 TRANSLATE_MODEL = "facebook/nllb-200-distilled-600M"
 ZEROSHOT_MODEL = "MoritzLaurer/deberta-v3-base-zeroshot-v2.0"
@@ -52,26 +52,36 @@ def detect_language(text: str) -> tuple[str, float]:
     return best.lang, best.prob
 
 
+def split_sentences(text: str) -> list[str]:
+    # Splits after . ! ? and the Hindi danda (।) when whitespace follows
+    return [s for s in re.split(r"(?<=[.!?।])\s+", text.strip()) if s]
+
+
 def translate_to_english(text: str, lang: str) -> str:
     if lang == "en":
         return text
     src = NLLB_CODES.get(lang)
     if src is None:
         raise ValueError(f"Unsupported language: {lang}")
+    sentences = split_sentences(text)
+    if not sentences:
+        return text
     import torch
 
     tokenizer, model = _translator()
     tokenizer.src_lang = src
     if tokenizer.convert_tokens_to_ids(src) == tokenizer.unk_token_id:
         raise ValueError(f"NLLB does not know language code {src}")
-    inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=400)
+    # One sentence per row: the model does best on short inputs, and a long
+    # email is no longer cut off at the token limit.
+    inputs = tokenizer(sentences, return_tensors="pt", padding=True, truncation=True, max_length=200)
     with torch.inference_mode():
         out = model.generate(
             **inputs,
             forced_bos_token_id=tokenizer.convert_tokens_to_ids("eng_Latn"),
-            max_new_tokens=400,
+            max_new_tokens=200,
         )
-    return tokenizer.batch_decode(out, skip_special_tokens=True)[0]
+    return " ".join(tokenizer.batch_decode(out, skip_special_tokens=True))
 
 
 def zero_shot_top(text: str, labels: list[str], template: str | None = None) -> tuple[str, float]:

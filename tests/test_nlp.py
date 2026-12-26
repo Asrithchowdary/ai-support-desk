@@ -38,3 +38,14 @@ def test_detects_english():
 def test_unreadable_language_goes_to_human(monkeypatch):
     monkeypatch.setattr(nlp, "detect_language", lambda text: ("unknown", 0.0))
     assert nlp.preprocess_email("???", "...").keep is True
+
+def test_split_sentences_basic():
+    assert nlp.split_sentences("I was charged twice. Please refund! Thanks?") == [
+        "I was charged twice.",
+        "Please refund!",
+        "Thanks?",
+    ]
+
+def test_split_sentences_handles_hindi_danda():
+    text = "मेरा ऑर्डर नहीं आया। कृपया मदद करें।"
+    assert nlp.split_sentences(text) == ["मेरा ऑर्डर नहीं आया।", "कृपया मदद करें।"]
