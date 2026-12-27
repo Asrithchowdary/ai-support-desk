@@ -23,3 +23,9 @@
 {"id": 23, "subject": "Job application", "body": "I would like to apply for the marketing manager position. My CV is attached.", "expected": "unrelated"}
 {"id": 24, "subject": "Weekend plans", "body": "Are we still on for the football match on Saturday?", "expected": "unrelated"}
 {"id": 25, "subject": "ఆర్డర్", "body": "నా ఆర్డర్ ఇంకా రాలేదు, దయచేసి సహాయం చేయండి.", "expected": "support"}
+{"id": 26, "subject": "Fix this now", "body": "This is the third time my payment failed and nobody has replied. Fix it today or I will cancel my subscription and tell everyone.", "expected": "support"}
+{"id": 27, "subject": "Quick question about your support tools", "body": "Hi, I noticed your customers wait a long time for replies. We offer an AI helpdesk platform that cuts response time by 60 percent. Can we book a 15 minute demo this week?", "expected": "spam"}
+{"id": 28, "subject": "Urgent: verify your support ticket", "body": "Your support ticket 48213 is on hold. Confirm your password and card number at the link below within 24 hours or your account will be closed.", "expected": "spam"}
+{"id": 29, "subject": "Re: Charged twice", "body": "Thanks, the refund arrived and the problem is solved now.", "expected": "support"}
+{"id": 30, "subject": "Order nahi aaya", "body": "Mera order abhi tak nahi aaya hai, kripya madad kijiye.", "expected": "support"}
+{"id": 31, "subject": "Help", "body": "Please call me back.", "expected": "support"}
