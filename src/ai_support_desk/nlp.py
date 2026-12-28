@@ -8,7 +8,6 @@ DetectorFactory.seed = 0  # langdetect is random by default; this makes it repea
 
 TRANSLATE_MODEL = "facebook/nllb-200-distilled-600M"
 ZEROSHOT_MODEL = "MoritzLaurer/deberta-v3-base-zeroshot-v2.0"
-SHORT_EMAIL_TOKENS = 120  # up to this size an email is translated in one piece
 
 # langdetect code -> NLLB (FLORES-200) code
 NLLB_CODES = {
@@ -70,12 +69,8 @@ def translate_to_english(text: str, lang: str) -> str:
     tokenizer.src_lang = src
     if tokenizer.convert_tokens_to_ids(src) == tokenizer.unk_token_id:
         raise ValueError(f"NLLB does not know language code {src}")
-    # Short emails go in whole so the model keeps the context between sentences.
-    # Long ones are split so nothing is cut off at the token limit.
-    if len(tokenizer.tokenize(text)) <= SHORT_EMAIL_TOKENS:
-        pieces = [text.strip()]
-    else:
-        pieces = split_sentences(text)
+    # One sentence per piece: NLLB tends to skip sentences when given several at once.
+    pieces = split_sentences(text)
     inputs = tokenizer(pieces, return_tensors="pt", padding=True, truncation=True, max_length=200)
     with torch.inference_mode():
         out = model.generate(
@@ -85,7 +80,6 @@ def translate_to_english(text: str, lang: str) -> str:
             num_beams=4,
         )
     return " ".join(tokenizer.batch_decode(out, skip_special_tokens=True))
-
 
 def zero_shot_top(text: str, labels: list[str], template: str | None = None) -> tuple[str, float]:
     kwargs = {"candidate_labels": labels}

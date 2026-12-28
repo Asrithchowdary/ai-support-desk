@@ -4,7 +4,7 @@ from pathlib import Path
 
 from ai_support_desk.nlp import detect_language, translate_to_english, zero_shot_top
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.stdout.reconfigure(encoding="utf-8")  # Windows console fix
 
 GOLDEN = Path(__file__).resolve().parent.parent / "data" / "golden_set.jsonl"
 
@@ -38,9 +38,11 @@ VARIANTS = {
     ),
 }
 
+
 def load_golden():
     with GOLDEN.open(encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
+
 
 def to_english(rows):
     texts = []
@@ -53,11 +55,14 @@ def to_english(rows):
             texts.append(text)
     return texts
 
+
 def evaluate(name, rows, texts, mapping, template):
     labels = list(mapping)
-    right = 0
+    label_right = 0
+    decision_right = 0
+    false_drops = 0
+    false_keeps = 0
     support_total = 0
-    support_hit = 0
     mistakes = []
     for row, text in zip(rows, texts):
         label, score = zero_shot_top(text, labels, template)
@@ -65,15 +70,24 @@ def evaluate(name, rows, texts, mapping, template):
         expected = row["expected"]
         if expected == "support":
             support_total += 1
-            support_hit += got == "support"
         if got == expected:
-            right += 1
+            label_right += 1
+        keep_ok = (got == "support") == (expected == "support")
+        if keep_ok:
+            decision_right += 1
+        elif expected == "support":
+            false_drops += 1
         else:
-            mistakes.append(f"  #{row['id']} expected={expected} got={got} ({score:.2f}): {text[:60]}")
+            false_keeps += 1
+        if got != expected:
+            flag = "  " if keep_ok else "!!"
+            mistakes.append(f"{flag} #{row['id']} expected={expected} got={got} ({score:.2f}): {text[:60]}")
     n = len(rows)
     print(f"\n== {name} ==")
-    print(f"accuracy: {right}/{n} ({right / n:.0%})")
-    print(f"support recall: {support_hit}/{support_total} ({support_hit / support_total:.0%})")
+    print(f"label accuracy:    {label_right}/{n} ({label_right / n:.0%})")
+    print(f"keep/drop correct: {decision_right}/{n} ({decision_right / n:.0%})")
+    print(f"real tickets wrongly dropped: {false_drops}/{support_total}")
+    print(f"junk wrongly kept: {false_keeps}")
     for line in mistakes:
         print(line)
 
@@ -84,5 +98,6 @@ def main():
     texts = to_english(rows)
     for name, (mapping, template) in VARIANTS.items():
         evaluate(name, rows, texts, mapping, template)
+
 
 main()
