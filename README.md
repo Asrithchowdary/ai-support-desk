@@ -1,0 +1,24 @@
+# AI Support Desk
+
+Multilingual support-email triage. It reads an email in almost any language, translates it to English, and filters out spam and unrelated mail. Later phases add a drafted reply that a human approves.
+
+## What works today
+- Language detection (langdetect, about 55 languages) and translation to English (NLLB-200)
+- Relevance filter: a zero-shot classifier, scored on a hand-labelled golden set
+- FastAPI backend, Streamlit UI, and an MCP server (tools, a resource, a prompt) over stdio and Streamable HTTP
+- Docker image, Docker Compose, and CI: ruff, pytest, an image build with a smoke test, and a push to GHCR
+
+## Evaluation
+The label wording was chosen on 25 emails (88% accuracy, 100% of real support emails kept). More hard cases were added afterwards as a check. Re-run `scripts/eval_filter.py` for current numbers.
+
+## Run it
+```
+uv sync
+uv run pytest
+uv run --group ml uvicorn ai_support_desk.api:app
+uv run streamlit run src/ai_support_desk/ui.py
+```
+The `ml` group installs the model packages (several GB, downloaded on first use).
+
+## Planned
+LLM replies with few-shot prompts, LangGraph agents with human approval, retrieval, guardrails and MCP security, evals and tracing, Kubernetes, and cloud deployment.

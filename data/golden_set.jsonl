@@ -29,3 +29,5 @@
 {"id": 29, "subject": "Re: Charged twice", "body": "Thanks, the refund arrived and the problem is solved now.", "expected": "support"}
 {"id": 30, "subject": "Order nahi aaya", "body": "Mera order abhi tak nahi aaya hai, kripya madad kijiye.", "expected": "support"}
 {"id": 31, "subject": "Help", "body": "Please call me back.", "expected": "support"}
+{"id": 32, "subject": "Application update", "body": "Hello Candidate, this is to inform you that you have not been selected for the role. We are looking for other candidates at this time.", "expected": "unrelated"}
+{"id": 33, "subject": "Thanks for applying", "body": "Hello, thank you for applying for the Software Engineer Intern role. We will contact you about any updates to your application.", "expected": "unrelated"}

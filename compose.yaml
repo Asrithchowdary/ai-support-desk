@@ -1,13 +1,26 @@
+x-ml: &ml
+  build:
+    context: .
+    args:
+      SYNC_ARGS: "--no-dev --group ml"
+  image: ai-support-desk:ml
+  volumes:
+    - hf-cache:/home/app/.cache/huggingface
+
 services:
   api:
-    build: .
-    image: ai-support-desk:dev
+    <<: *ml
     ports:
       - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   mcp:
-    build: .
-    image: ai-support-desk:dev
+    <<: *ml
     command: [ "python", "-m", "ai_support_desk.mcp_server" ]
     environment:
       MCP_HOST: "0.0.0.0"
@@ -29,4 +42,8 @@ services:
     ports:
       - "127.0.0.1:8501:8501"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
+
+volumes:
+  hf-cache:
