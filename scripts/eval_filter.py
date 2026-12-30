@@ -1,5 +1,6 @@
 import json
 import sys
+import textwrap
 from pathlib import Path
 
 from ai_support_desk.nlp import detect_language, translate_to_english, zero_shot_top
@@ -81,7 +82,8 @@ def evaluate(name, rows, texts, mapping, template):
             false_keeps += 1
         if got != expected:
             flag = "  " if keep_ok else "!!"
-            mistakes.append(f"{flag} #{row['id']} expected={expected} got={got} ({score:.2f}): {text[:60]}")
+            body = textwrap.fill(text, width=100, initial_indent="      ", subsequent_indent="      ")
+            mistakes.append(f"{flag} #{row['id']} expected={expected} got={got} ({score:.2f})\n{body}")
     n = len(rows)
     print(f"\n== {name} ==")
     print(f"label accuracy:    {label_right}/{n} ({label_right / n:.0%})")

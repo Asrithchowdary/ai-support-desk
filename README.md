@@ -9,7 +9,7 @@ Multilingual support-email triage. It reads an email in almost any language, tra
 - Docker image, Docker Compose, and CI: ruff, pytest, an image build with a smoke test, and a push to GHCR
 
 ## Evaluation
-The label wording was tuned on the first 25 golden emails (88% label accuracy) and then checked on 8 harder ones, where it dropped to X/33. The decision that matters is keep or drop: Y/33 correct, with Z real tickets wrongly dropped. Known misses: phishing disguised as support, sales pitches, and near-empty emails. These are targeted in the LLM, human-review and guardrail phases.
+The label wording was tuned on the first 25 golden emails (88% label accuracy) and then checked on 8 harder ones, where it dropped to 26/33 (79%). The decision that matters is keep or drop: 29/33 (88%) correct, with 1 of 17 real tickets wrongly dropped. Known misses: phishing disguised as support, sales pitches, and near-empty emails. These are targeted in the LLM, human-review and guardrail phases.
 
 ## Run it
 ```
