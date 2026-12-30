@@ -42,9 +42,17 @@ if submitted:
                     st.success("Kept: goes to the support queue")
                 else:
                     st.warning("Filtered out: spam or unrelated")
-                st.write(f"**Language:** {result['language']} ({result['language_score']:.2f})")
-                st.write(f"**Label:** {result['label']} ({result['label_score']:.2f})")
-                st.write("**English text:**")
-                st.write(result["english_text"])
+                if result.get("summary"):
+                    st.info(f"**In short:** {result['summary']}")
+                original, english = st.columns(2)
+                original.markdown("**Original**")
+                original.write(f"{subject}. {body}" if subject else body)
+                english.markdown("**English (full text)**")
+                english.write(result["english_text"])
+                st.caption(
+                    f"Language {result['language']} ({result['language_score']:.2f}) · "
+                    f"translated by {result.get('translator') or 'n/a'} · "
+                    f"label: {result['label']} ({result['label_score']:.2f})"
+                )
         except httpx.HTTPError as e:
             st.error(f"Request failed: {e}")
