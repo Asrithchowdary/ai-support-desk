@@ -1,10 +1,13 @@
+import logging
 import re
 from dataclasses import dataclass
 from functools import lru_cache
 
 from langdetect import DetectorFactory, LangDetectException, detect_langs
 
-from ai_support_desk import llm
+from ai_support_desk import llm, sarvam
+
+log = logging.getLogger(__name__)
 
 DetectorFactory.seed = 0  # langdetect is random by default; this makes it repeatable
 
@@ -110,11 +113,19 @@ def translate_with_nllb(text: str, lang: str) -> str:
 
 
 def translate(text: str, lang: str) -> tuple[str, str]:
-    """Return (english_text, translator) where translator is none, llm or nllb."""
+    """Return (english_text, translator) where translator is none, sarvam, llm or nllb."""
     if lang == "en" or not text.strip():
         return text, "none"
     if lang not in NLLB_CODES:
         raise ValueError(f"Unsupported language: {lang}")
+    if sarvam.available(lang):
+        try:
+            english = sarvam.translate_to_english(text, lang)
+        except sarvam.ERRORS as exc:
+            log.warning("Sarvam translation failed: %s", type(exc).__name__)
+        else:
+            if english and numbers_preserved(text, english):
+                return english, "sarvam"
     try:
         english = llm.complete(TRANSLATE_SYSTEM, text)
     except llm.LLMError:
