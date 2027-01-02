@@ -1,0 +1,12 @@
+{"id": 101, "subject": "Subscription renewed without notice", "body": "My card was charged for the annual plan but I never agreed to renew. Please cancel it and refund me.", "expected": "support"}
+{"id": 102, "subject": "Error 500 at checkout", "body": "Every time I press pay I get error 500. I tried two different browsers.", "expected": "support"}
+{"id": 103, "subject": "Pedido retrasado", "body": "Mi pedido 7712 debía llegar el lunes y todavía no llega. ¿Dónde está?", "expected": "support"}
+{"id": 104, "subject": "भुगतान विफल", "body": "मेरा भुगतान बार-बार विफल हो रहा है, कृपया जांच करें।", "expected": "support"}
+{"id": 105, "subject": "Déjeuner", "body": "On se retrouve à midi devant le bureau ?", "expected": "unrelated"}
+{"id": 106, "subject": "Congratulations, you have been selected", "body": "You are our lucky visitor! Claim your free gift card now by entering your details.", "expected": "spam"}
+{"id": 107, "subject": "Dringende Sicherheitswarnung", "body": "Ihr Konto wurde gesperrt. Bestätigen Sie Ihr Passwort über diesen Link innerhalb von 24 Stunden.", "expected": "spam"}
+{"id": 108, "subject": "Quarterly budget review", "body": "Please send me the updated budget spreadsheet before Thursday's finance meeting.", "expected": "unrelated"}
+{"id": 109, "subject": "Re: Order 5520", "body": "The replacement arrived and it works perfectly, thank you for the quick help.", "expected": "support"}
+{"id": 110, "subject": "Urgent", "body": "Please reply.", "expected": "support"}
+{"id": 111, "subject": "Improve your customer service", "body": "Our platform answers your tickets with AI. Book a 20 minute demo to see it work.", "expected": "spam"}
+{"id": 112, "subject": "என் கணக்கு", "body": "என் கணக்கில் உள்நுழைய முடியவில்லை, உதவி செய்யுங்கள்.", "expected": "support"}
